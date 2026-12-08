@@ -11,9 +11,11 @@ import folk.sisby.surveyor.util.RegionPos;
 import garden.hestia.hoofprint.HoofprintMapStorage;
 import java.util.*;
 //? if >1.21.2 {
+import static java.lang.Math.clamp;
 import static net.minecraft.util.ARGB.color;
 //?} else {
 /*import static net.minecraft.util.FastColor.ABGR32.color;
+import static net.minecraft.util.Mth.clamp;
 *///?}
 //? if >1.21 {
 import net.minecraft.client.DeltaTracker;
@@ -204,12 +206,12 @@ public class MinimapOverlay {
                     *///?}
                     translate(guiGraphics, -2.5F, -3.5F);
 					//? if <26.3 {
-					int width = 5;
+					/*int width = 5;
 					int height = 7;
-					//?} else {
-					/*int width = 8;
+					*///?} else {
+					int width = 8;
 					int height = 8;
-					*///?}
+					//?}
 					HudUtils.blit(
                             guiGraphics,
                             ModClient.withVanillaNamespace("textures/map/decorations/player.png"), 0, 0, 2.0F, 0.0F, width, height, width, height, 8, 8, argb);
@@ -329,7 +331,7 @@ public class MinimapOverlay {
 	}
 
 	private void setGuiScale(Integer newGuiScale) {
-		guiScale = Mth.clamp(newGuiScale, 1, 5);
+		guiScale = clamp(newGuiScale, 1, 5);
 	}
 
 	public void tick(LocalPlayer player) {
@@ -387,7 +389,7 @@ public class MinimapOverlay {
 		double borderX2 = this.renderToScreen(this.worldXToRenderX(Math.min((int)Math.ceil(worldBorder.getCenterX() + size / (double)2.0F), mapStorage.maxBlockX)));
 		double minX = Math.min(borderX2, 2.0F);
 		double maxX = Math.max(borderX1, width()-2);
-		return Mth.clamp(x, minX, maxX);
+		return clamp(x, minX, maxX);
 	}
 
 	private WorldBorder getWorldBorder() {
@@ -402,6 +404,6 @@ public class MinimapOverlay {
 		double borderZ2 = this.renderToScreen(this.worldZToRenderY(Math.min((int)Math.ceil(worldBorder.getCenterZ() + size / (double)2.0F), mapStorage.maxBlockZ)));
 		double minY = Math.min(borderZ2, 2.0F);
 		double maxY = Math.max(borderZ1, height()-2);
-		return Mth.clamp(y, minY, maxY);
+		return clamp(y, minY, maxY);
 	}
 }

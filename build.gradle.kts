@@ -240,7 +240,7 @@ dependencies {
     include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
     // McQoy
     modImplementation("dev.isxander:yet-another-config-lib:${property("deps.yacl")}")
-    modImplementation("maven.modrinth:immersive-overlays:${property("deps.immersive_overlays")}")
+    modCompileOnly("maven.modrinth:immersive-overlays:${property("deps.immersive_overlays")}")
     implementation("org.jspecify:jspecify:1.0.0")
 
     // Mixin Constraints - embedded

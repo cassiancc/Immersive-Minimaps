@@ -32,8 +32,7 @@
 		"asphodel_api": ">=1.1.3"
 	},
 	"recommends": {
-		"immersiveoverlays": "*",
-		"mcqoy": "*"
+		"immersiveoverlays": "*"
 	},
 	"custom": {
 		"launchpad:compatible": true,
@@ -51,5 +50,4 @@
 			}
 		}
 	}
-
 }

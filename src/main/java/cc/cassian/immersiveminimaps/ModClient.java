@@ -1,5 +1,7 @@
 package cc.cassian.immersiveminimaps;
 
+import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.client.events.ClientEventDispatcher;
 import cc.cassian.immersiveminimaps.config.ModConfig;
 import cc.cassian.immersiveminimaps.helpers.ModLists;
 import cc.cassian.immersiveminimaps.overlay.MinimapOverlay;
@@ -12,7 +14,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -21,8 +22,8 @@ import org.slf4j.LoggerFactory;
 
 public class ModClient implements ClientModInitializer {
 	public static final String MOD_ID = "immersiveminimaps";
-	public static final ModConfig CONFIG = ModConfig.createToml(FabricLoader.getInstance().getConfigDir(), "", ModClient.MOD_ID, ModConfig.class);
-
+	public static final ModConfig CONFIG = ModConfig.createToml(Platform.INSTANCE.getConfigDir(), "", ModClient.MOD_ID, ModConfig.class);
+	public static final ClientEventDispatcher EVENTS = new ClientEventDispatcher(MOD_ID);
 	// This logger is used to write text to the console and the log file.
 	// It is considered best practice to use your mod id as the logger's name.
 	// That way, it's clear which mod wrote info, warnings, and errors.
@@ -38,19 +39,19 @@ public class ModClient implements ClientModInitializer {
 	// A key mapping with keyboard as the default
 	public static final KeyMapping zoomIn = new KeyMapping(
 			"key.immersiveminimaps.zoom_in", // The translation key of the name shown in the Controls screen
-			InputConstants.Type.KEYSYM, // This key mapping is for Keyboards by default
+			InputConstants.Type.KEYBOARD, // This key mapping is for Keyboards by default
 			InputConstants.KEY_EQUALS, // The default keycode
 			CATEGORY
 	);
 	public static final KeyMapping zoomOut = new KeyMapping(
 			"key.immersiveminimaps.zoom_out", // The translation key of the name shown in the Controls screen
-			InputConstants.Type.KEYSYM, // This key mapping is for Keyboards by default
+			InputConstants.Type.KEYBOARD, // This key mapping is for Keyboards by default
 			InputConstants.KEY_MINUS, // The default keycode
 			CATEGORY
 	);
 	public static final KeyMapping caveMode = new KeyMapping(
 			"key.immersiveminimaps.cave_mode", // The translation key of the name shown in the Controls screen
-			InputConstants.Type.KEYSYM, // This key mapping is for Keyboards by default
+			InputConstants.Type.KEYBOARD, // This key mapping is for Keyboards by default
 			InputConstants.KEY_BACKSPACE, // The default keycode
 			CATEGORY
 	);
@@ -61,9 +62,7 @@ public class ModClient implements ClientModInitializer {
 	}
 
 	public static Identifier withVanillaNamespace(String s) {
-		//~ if >1.21 'new Identifier' -> 'Identifier.withDefaultNamespace' {
-		return Identifier.withDefaultNamespace(s);
-		//~}
+		return CommonUtils.id(Identifier.DEFAULT_NAMESPACE, s);
 	}
 
 	@Override
@@ -72,9 +71,9 @@ public class ModClient implements ClientModInitializer {
 		ClientLifecycleEvents.CLIENT_STARTED.register((client -> ModLists.loadLists()));
 		CONFIG.registerCallback(config -> ModLists.loadLists());
 		ClientVersionedUtil.registerOverlay(ModClient.locate("minimap"), MinimapOverlay.INSTANCE::extractRenderState);
-        ClientVersionedUtil.registerKeyMapping(ModClient.zoomIn);
-		ClientVersionedUtil.registerKeyMapping(ModClient.zoomOut);
-		ClientVersionedUtil.registerKeyMapping(ModClient.caveMode);
+        EVENTS.registerKeyMapping(ModClient.zoomIn);
+		EVENTS.registerKeyMapping(ModClient.zoomOut);
+		EVENTS.registerKeyMapping(ModClient.caveMode);
 		UseBlockCallback.EVENT.register((player, level, hand, blockHitResult) -> {
 			return ModEvents.placeWaypoint(player.getItemInHand(hand).getItem(), level, player, SurveyorClient.getClientUuid(), blockHitResult.getBlockPos());
 		});
